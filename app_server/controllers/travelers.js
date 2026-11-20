@@ -1,5 +1,5 @@
 
-const trips = require('../data/trips.json');
+const trips = require('../trips.json');
 
 const travel = (req, res) => {
     res.render('travel', {
