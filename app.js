@@ -1,4 +1,3 @@
-
 const express = require('express');
 const path = require('path');
 
@@ -23,10 +22,12 @@ app.set('view engine', 'hbs');
 app.use('/', indexRouter);
 app.use('/api', apiRouter);
 
+// Serve static website files
+app.use(express.static(path.join(__dirname, 'public')));
+
 // Handle missing routes
 app.use((req, res) => {
-  res.status(404).json({ message: 'Not Found' });
+    res.status(404).json({ message: 'Not Found' });
 });
 
 module.exports = app;
-
