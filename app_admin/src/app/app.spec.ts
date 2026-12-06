@@ -1,23 +1,53 @@
+
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter([])]
     }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
+
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should render the Travlr Getaways brand', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, travlr-admin');
+
+    expect(
+      compiled.querySelector('.navbar-brand')?.textContent
+    ).toContain('Travlr Getaways');
+  });
+
+  it('should render the Trip Administration heading', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(
+      compiled.querySelector('h2')?.textContent
+    ).toContain('Trip Administration');
+  });
+
+  it('should contain a router outlet', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(
+      compiled.querySelector('router-outlet')
+    ).not.toBeNull();
   });
 });
