@@ -1,0 +1,43 @@
+<div class="mb-4">
+  <a routerLink="/add-trip" class="btn btn-primary">
+    Add Trip
+  </a>
+</div>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+}
+
+@if (successMessage) {
+  <div class="alert alert-success">
+    {{ successMessage }}
+  </div>
+}
+
+<div class="row g-4">
+
+  @for (trip of trips; track trip.code) {
+
+    <div class="col-md-4">
+
+      <app-trip-card
+        [trip]="trip"
+        [deleting]="deletingCode !== ''"
+        (deleteRequested)="deleteTrip($event)">
+      </app-trip-card>
+
+    </div>
+
+  } @empty {
+
+    <div class="col-12">
+      <div class="alert alert-info">
+        No trips are currently available.
+      </div>
+    </div>
+
+  }
+
+</div>

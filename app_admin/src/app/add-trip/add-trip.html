@@ -1,0 +1,92 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h3 class="mb-0">Add Trip</h3>
+  </div>
+
+  <div class="card-body">
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label for="code" class="form-label">
+          Trip Code
+        </label>
+        <input
+          id="code"
+          type="text"
+          class="form-control"
+          formControlName="code"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="name" class="form-label">
+          Trip Name
+        </label>
+        <input
+          id="name"
+          type="text"
+          class="form-control"
+          formControlName="name"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">
+          Image Filename
+        </label>
+        <input
+          id="image"
+          type="text"
+          class="form-control"
+          formControlName="image"
+          placeholder="reef1.jpg"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">
+          Description
+        </label>
+        <textarea
+          id="description"
+          class="form-control"
+          formControlName="description"
+          rows="4"
+          required>
+        </textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="description2" class="form-label">
+          Additional Description
+        </label>
+        <textarea
+          id="description2"
+          class="form-control"
+          formControlName="description2"
+          rows="4"
+          required>
+        </textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary me-2"
+        [disabled]="addForm.invalid || saving">
+        {{ saving ? 'Saving...' : 'Save Trip' }}
+      </button>
+
+      <a routerLink="/" class="btn btn-secondary">
+        Cancel
+      </a>
+
+    </form>
+  </div>
+</div>
