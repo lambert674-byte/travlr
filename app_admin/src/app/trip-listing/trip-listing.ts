@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { TripCard } from '../trip-card/trip-card';
 import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
+import { Authentication } from '../services/authentication';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -14,6 +15,7 @@ import { RouterLink } from '@angular/router';
 export class TripListing implements OnInit {
 
   private tripData = inject(TripData);
+  protected auth = inject(Authentication);
 
   trips: Trip[] = [];
   errorMessage = '';
@@ -40,6 +42,12 @@ export class TripListing implements OnInit {
   }
 
   deleteTrip(trip: Trip): void {
+
+    // Prevent unauthenticated deletion attempts
+    if (!this.auth.isLoggedIn()) {
+      this.errorMessage = 'Please log in to delete trips.';
+      return;
+    }
 
     if (this.deletingCode) {
       return;

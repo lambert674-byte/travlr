@@ -1,0 +1,19 @@
+.card {
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+button {
+  margin-top: 10px;
+}
+
+.alert {
+  overflow-wrap: anywhere;
+}

@@ -1,8 +1,10 @@
-<div class="mb-4">
-  <a routerLink="/add-trip" class="btn btn-primary">
-    Add Trip
-  </a>
-</div>
+@if (auth.isLoggedIn()) {
+  <div class="mb-4">
+    <a routerLink="/add-trip" class="btn btn-primary">
+      Add Trip
+    </a>
+  </div>
+}
 
 @if (errorMessage) {
   <div class="alert alert-danger">
@@ -25,6 +27,7 @@
       <app-trip-card
         [trip]="trip"
         [deleting]="deletingCode !== ''"
+        [canManage]="auth.isLoggedIn()"
         (deleteRequested)="deleteTrip($event)">
       </app-trip-card>
 

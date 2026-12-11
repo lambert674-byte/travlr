@@ -32,4 +32,5 @@ module.exports = mongoose.connection;
 
 
 require('./travlr');
-
+require('./travlr');
+require('./user');

@@ -1,17 +1,34 @@
+
 const express = require('express');
 const router = express.Router();
+const { expressjwt: jwt } = require('express-jwt');
 
 const tripsController = require('../controllers/trips');
+const authController = require('../controllers/authentication');
 
-// Retrieve all trips or create a new trip
+// JWT authentication middleware
+const auth = jwt({
+    secret: process.env.JWT_SECRET,
+    algorithms: ['HS256'],
+    credentialsRequired: true
+});
+
+// User authentication endpoints
+router.route('/register')
+    .post(authController.register);
+
+router.route('/login')
+    .post(authController.login);
+
+// Public trip retrieval and protected trip creation
 router.route('/trips')
     .get(tripsController.tripsList)
-    .post(tripsController.tripsAddTrip);
+    .post(auth, tripsController.tripsAddTrip);
 
-// Retrieve, update, or delete an individual trip
+// Public trip retrieval and protected update/delete
 router.route('/trips/:tripCode')
     .get(tripsController.tripsFindByCode)
-    .put(tripsController.tripsUpdateTrip)
-    .delete(tripsController.tripsDeleteTrip);
+    .put(auth, tripsController.tripsUpdateTrip)
+    .delete(auth, tripsController.tripsDeleteTrip);
 
 module.exports = router;

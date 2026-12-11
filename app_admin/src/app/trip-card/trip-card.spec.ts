@@ -25,6 +25,7 @@ describe('TripCard', () => {
     component = fixture.componentInstance;
 
     fixture.componentRef.setInput('trip', mockTrip);
+    fixture.componentRef.setInput('canManage', true);
     fixture.detectChanges();
   });
 
@@ -62,5 +63,40 @@ describe('TripCard', () => {
 
     expect(component.deleteRequested.emit)
       .toHaveBeenCalledWith(mockTrip);
+  });
+
+  it('should prevent unauthorized deletion', () => {
+    fixture.componentRef.setInput('canManage', false);
+    fixture.detectChanges();
+
+    spyOn(component.deleteRequested, 'emit');
+
+    component.onDelete();
+
+    expect(component.deleteRequested.emit)
+      .not.toHaveBeenCalled();
+  });
+
+  it('should hide management buttons when logged out', () => {
+    fixture.componentRef.setInput('canManage', false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.btn-danger'))
+      .toBeNull();
+
+    expect(fixture.nativeElement.querySelector('.btn-primary'))
+      .toBeNull();
+  });
+
+  it('should prevent duplicate deletion requests', () => {
+    fixture.componentRef.setInput('deleting', true);
+    fixture.detectChanges();
+
+    spyOn(component.deleteRequested, 'emit');
+
+    component.onDelete();
+
+    expect(component.deleteRequested.emit)
+      .not.toHaveBeenCalled();
   });
 });

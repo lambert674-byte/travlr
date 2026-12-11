@@ -3,12 +3,14 @@ import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { TripListing } from './trip-listing';
 import { TripData } from '../services/trip-data';
+import { Authentication } from '../services/authentication';
 import { Trip } from '../models/trip';
 
 describe('TripListing', () => {
   let component: TripListing;
   let fixture: ComponentFixture<TripListing>;
   let mockService: jasmine.SpyObj<TripData>;
+  let mockAuth: jasmine.SpyObj<Authentication>;
 
   const mockTrips: Trip[] = [
     {
@@ -33,6 +35,14 @@ describe('TripListing', () => {
       'deleteTrip'
     ]);
 
+    mockAuth = jasmine.createSpyObj('Authentication', [
+      'isLoggedIn',
+      'logout',
+      'getCurrentUser'
+    ]);
+
+    mockAuth.isLoggedIn.and.returnValue(true);
+
     mockService.getTrips.and.returnValue(of([...mockTrips]));
     mockService.deleteTrip.and.returnValue(of(void 0));
 
@@ -40,7 +50,8 @@ describe('TripListing', () => {
       imports: [TripListing],
       providers: [
         provideRouter([]),
-        { provide: TripData, useValue: mockService }
+        { provide: TripData, useValue: mockService },
+        { provide: Authentication, useValue: mockAuth }
       ]
     }).compileComponents();
 
@@ -126,5 +137,43 @@ describe('TripListing', () => {
       .toBe('Mock deletion failure');
 
     expect(component.deletingCode).toBe('');
+  });
+
+  it('should display Add Trip when logged in', () => {
+    mockAuth.isLoggedIn.and.returnValue(true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .toContain('Add Trip');
+  });
+
+  it('should hide Add Trip when logged out', () => {
+    mockAuth.isLoggedIn.and.returnValue(false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .not.toContain('Add Trip');
+  });
+
+  it('should hide management buttons when logged out', () => {
+    mockAuth.isLoggedIn.and.returnValue(false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .not.toContain('Edit Trip');
+
+    expect(fixture.nativeElement.textContent)
+      .not.toContain('Delete Trip');
+  });
+
+  it('should prevent deletion when logged out', () => {
+    mockAuth.isLoggedIn.and.returnValue(false);
+
+    spyOn(window, 'confirm').and.returnValue(true);
+
+    component.deleteTrip(mockTrips[0]);
+
+    expect(mockService.deleteTrip)
+      .not.toHaveBeenCalled();
   });
 });

@@ -19,22 +19,26 @@
     </p>
   </div>
 
-  <div class="card-footer bg-white">
+  @if (canManage) {
 
-    <a
-      class="btn btn-primary me-2"
-      [routerLink]="['/edit-trip', trip.code]">
-      Edit Trip
-    </a>
+    <div class="card-footer bg-white">
 
-    <button
-      type="button"
-      class="btn btn-danger"
-      [disabled]="deleting"
-      (click)="onDelete()">
-      {{ deleting ? 'Deleting...' : 'Delete Trip' }}
-    </button>
+      <a
+        class="btn btn-primary me-2"
+        [routerLink]="['/edit-trip', trip.code]">
+        Edit Trip
+      </a>
 
-  </div>
+      <button
+        type="button"
+        class="btn btn-danger"
+        [disabled]="deleting"
+        (click)="onDelete()">
+        {{ deleting ? 'Deleting...' : 'Delete Trip' }}
+      </button>
+
+    </div>
+
+  }
 
 </div>
